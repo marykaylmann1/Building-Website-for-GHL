@@ -21,3 +21,7 @@ body *:has(#mpt-root){padding-top:0!important;padding-bottom:0!important;margin-
 #mpt-pop .x:hover{background:#e9dcc2}
 #mpt-pop iframe{width:100%;height:300px;border:0;display:block}
 @keyframes mptfade{from{opacity:0}to{opacity:1}}
+
+#mpt .ct-card iframe{display:block;width:100%!important;min-height:780px!important;border:0}
+@media(max-width:700px){#mpt .ct-card iframe{min-height:860px!important}}
+#mpt-pop iframe{min-height:300px!important}
