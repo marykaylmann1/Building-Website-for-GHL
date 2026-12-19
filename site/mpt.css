@@ -25,3 +25,7 @@ body *:has(#mpt-root){padding-top:0!important;padding-bottom:0!important;margin-
 #mpt .ct-card iframe{display:block;width:100%!important;min-height:780px!important;border:0}
 @media(max-width:700px){#mpt .ct-card iframe{min-height:860px!important}}
 #mpt-pop iframe{min-height:300px!important}
+#mpt .soc{display:flex;justify-content:center;flex-wrap:wrap;gap:16px;margin-top:22px}
+#mpt .soc a{width:56px;height:56px;border-radius:50%;border:2px solid var(--navy);color:var(--navy);display:flex;align-items:center;justify-content:center;transition:background .2s,color .2s,border-color .2s}
+#mpt .soc a:hover{background:var(--sun);border-color:var(--sun);color:#fff}
+#mpt .soc svg{width:24px;height:24px}
