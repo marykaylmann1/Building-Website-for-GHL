@@ -29,3 +29,5 @@ body *:has(#mpt-root){padding-top:0!important;padding-bottom:0!important;margin-
 #mpt .soc a{width:56px;height:56px;border-radius:50%;border:2px solid var(--navy);color:var(--navy);display:flex;align-items:center;justify-content:center;transition:background .2s,color .2s,border-color .2s}
 #mpt .soc a:hover{background:var(--sun);border-color:var(--sun);color:#fff}
 #mpt .soc svg{width:24px;height:24px}
+#mpt .post{display:flex;flex-direction:column}#mpt .post div.b{display:flex;flex-direction:column;flex:1}#mpt .post .more{align-self:flex-start;margin-top:auto;min-height:44px;padding:10px 24px;font-size:15px}#mpt .post div.b>span.small:last-of-type{margin-bottom:18px}#mpt .post:hover .more{background:#D42302;border-color:#D42302}
+#mpt article.text{max-width:980px;margin-inline:auto}#mpt article.text p,#mpt article.text li{max-width:none}#mpt article.text>img{width:100%;max-height:520px;object-fit:cover}
