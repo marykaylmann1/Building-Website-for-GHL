@@ -27,4 +27,32 @@ function fresh(){
  var s=n.querySelector('span');if(!s){s=document.createElement('span');n.querySelector('b').after(s)}s.textContent=k===1?'1 day to go':k+' days to go';
 }
 fresh();addEventListener('load',function(){fresh();setTimeout(fresh,1500)});
+(function(){
+ if(window.mptPop)return;window.mptPop=1;
+ var K='mptPopSeen',F='1zkmdf4ZycTmdos0QaV6',now=Date.now();
+ function get(){try{return +localStorage.getItem(K)||0}catch(e){return 0}}
+ function set(v){try{localStorage.setItem(K,String(v))}catch(e){}}
+ if(now-get()<14*864e5)return;
+ if(/[?&]nopop/.test(location.search))return;
+ var shown=0,last=null;
+ function close(){var w=R('mpt-pop');if(!w)return;w.classList.remove('on');set(Date.now());document.removeEventListener('keydown',esc);if(last&&last.focus)last.focus()}
+ function esc(e){if(e.key==='Escape')close()}
+ function open(){
+  if(shown)return;shown=1;
+  if(document.querySelector('#mpt-pop'))return;
+  last=document.activeElement;
+  var w=document.createElement('div');w.id='mpt-pop';w.setAttribute('role','dialog');w.setAttribute('aria-modal','true');w.setAttribute('aria-labelledby','mpt-pop-t');
+  w.innerHTML='<div class="pop"><button class="x" type="button" aria-label="Close">&times;</button><h2 id="mpt-pop-t">Join Our Travel Club</h2><p>Subscribe to our newsletter for exclusive travel deals, destination guides, and insider tips.</p><iframe src="https://link.mannsplatinumtravel.com/widget/form/'+F+'" id="inline-'+F+'" title="Join Our Travel Club" data-layout="{\'id\':\'INLINE\'}" data-trigger-type="alwaysShow" data-activation-type="alwaysActivated" data-deactivation-type="neverDeactivate" data-form-name="Website Travel Club Opt-in" data-height="300" data-layout-iframe-id="inline-'+F+'" data-form-id="'+F+'"></iframe></div>';
+  document.body.appendChild(w);
+  if(!document.querySelector('script[src*="form_embed.js"]')){var sc=document.createElement('script');sc.src='https://link.mannsplatinumtravel.com/js/form_embed.js';document.body.appendChild(sc)}
+  w.addEventListener('click',function(e){if(e.target===w||e.target.closest('.x'))close()});
+  document.addEventListener('keydown',esc);
+  requestAnimationFrame(function(){w.classList.add('on');w.querySelector('.x').focus()});
+  set(Date.now());
+ }
+ window.mptOpenPop=function(){shown=0;var w=R('mpt-pop');if(w){w.classList.add('on');document.addEventListener('keydown',esc)}else open()};
+ setTimeout(open,15000);
+ addEventListener('scroll',function sc(){var h=document.documentElement;if((h.scrollTop+innerHeight)/h.scrollHeight>.55){removeEventListener('scroll',sc);open()}},{passive:true});
+ document.addEventListener('mouseout',function mo(e){if(!e.relatedTarget&&e.clientY<=0){document.removeEventListener('mouseout',mo);open()}});
+})();
 })();
