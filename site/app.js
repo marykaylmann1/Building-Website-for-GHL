@@ -19,7 +19,7 @@ document.addEventListener('submit',function(e){
 });
 function fresh(){
  var d=new Date(),z=function(n){return String(n).padStart(2,'0')},today=d.getFullYear()+'-'+z(d.getMonth()+1)+'-'+z(d.getDate());
- Q('#mpt .trip').forEach(function(t){if(t.dataset.start<=today)t.hidden=true;else if(t.dataset.close&&t.dataset.close<today)t.querySelector('.btn').textContent='Ask about last-minute space'});
+ Q('#mpt .trip').forEach(function(t){if(t.dataset.start<=today)t.hidden=true;else if(t.dataset.close&&t.dataset.close<today)t.querySelector('.btn').textContent='Ask about last-minute space'});  Q('#mpt .gt-year').forEach(function(g){g.hidden=!g.querySelector('.trip:not([hidden])')});
  var n=R('next');if(!n)return;var u=document.querySelector('#mpt .trip:not([hidden])');if(!u){n.parentElement.hidden=true;return}
  var a=u.dataset.start.split('-').map(Number),k=Math.round((new Date(a[0],a[1]-1,a[2])-new Date(d.getFullYear(),d.getMonth(),d.getDate()))/864e5);
  n.querySelector('b').textContent='Next departure: '+u.querySelector('h3').textContent+', '+u.querySelector('.when').textContent;
