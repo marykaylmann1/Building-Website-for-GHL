@@ -56,3 +56,12 @@ fresh();addEventListener('load',function(){fresh();setTimeout(fresh,1500)});
  document.addEventListener('mouseout',function mo(e){if(!e.relatedTarget&&e.clientY<=0){document.removeEventListener('mouseout',mo);open()}});
 })();
 })();
+
+(function(){
+ var el=document.querySelector('#mpt .wk-cd[data-start]');if(!el||el.getAttribute('data-ok'))return;el.setAttribute('data-ok','1');
+ var a=el.getAttribute('data-start').split('-').map(Number),t=new Date(a[0],a[1]-1,a[2]).getTime(),z=function(n){return n<10?'0'+n:''+n};
+ var U={};['d','h','m','s'].forEach(function(k){U[k]=el.querySelector('[data-u="'+k+'"]')});
+ function tick(){var ms=t-Date.now();if(ms<=0){el.querySelector('.cd-l').textContent='This getaway has departed. Browse the other 2027 weekend getaways.';var b=el.querySelector('.cd-b');if(b)b.hidden=true;clearInterval(iv);return}
+  var s=Math.floor(ms/1e3);U.d.textContent=Math.floor(s/86400);U.h.textContent=z(Math.floor(s%86400/3600));U.m.textContent=z(Math.floor(s%3600/60));U.s.textContent=z(s%60)}
+ var iv=setInterval(tick,1000);tick();
+})();
