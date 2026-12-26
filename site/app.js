@@ -65,3 +65,4 @@ fresh();addEventListener('load',function(){fresh();setTimeout(fresh,1500)});
   var s=Math.floor(ms/1e3);U.d.textContent=Math.floor(s/86400);U.h.textContent=z(Math.floor(s%86400/3600));U.m.textContent=z(Math.floor(s%3600/60));U.s.textContent=z(s%60)}
  var iv=setInterval(tick,1000);tick();
 })();
+(function(){var y=new Date().getFullYear();Array.prototype.forEach.call(document.querySelectorAll('#mpt footer .legal p'),function(p){var t=p.firstChild;if(t&&t.nodeType===3&&/\u00a9 20\d\d/.test(t.nodeValue))t.nodeValue=t.nodeValue.replace(/\u00a9 20\d\d/,'\u00a9 '+y)})})();
